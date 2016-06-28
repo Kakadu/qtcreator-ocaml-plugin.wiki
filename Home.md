@@ -9,7 +9,7 @@ diff --cc src/plugins/plugins.pro
 index a69da75,b8b10ea..0000000
 --- a/src/plugins/plugins.pro
 +++ b/src/plugins/plugins.pro
-@@@ -34,28 -23,13 +26,11 @@@ SUBDIRS   = 
+@@@ -34,28 -23,13 +26,12 @@@ SUBDIRS   = 
       genericprojectmanager \
       qmljseditor \
       qmlprojectmanager \
@@ -19,7 +19,7 @@ index a69da75,b8b10ea..0000000
 -     bazaar \
       classview \
       tasklist \
--     analyzerbase \
+ -    analyzerbase \
       qmljstools \
       macros \
 -     remotelinux \
@@ -30,14 +30,25 @@ index a69da75,b8b10ea..0000000
 -     clearcase \
 -     baremetal \
 -     ios \
--     beautifier \
+--    beautifier \
 -     modeleditor \
 -     qmakeandroidsupport \
 -     winrt \
--     qmlprofiler \
+ +    qmlprofiler \
 -     updateinfo \
       welcome
   
   DO_NOT_BUILD_QMLDESIGNER = $$(DO_NOT_BUILD_QMLDESIGNER)
-
+diff --git a/src/tools/tools.pro b/src/tools/tools.pro
+index fe9f3a7..a31b92f 100644
+--- a/src/tools/tools.pro
++++ b/src/tools/tools.pro
+@@ -5,7 +5,6 @@ SUBDIRS = qtpromaker \
+      sdktool \
+      valgrindfake \
+      3rdparty \
+-     qml2puppet \
+      buildoutputparser
+ 
+ win32 {
 ````
