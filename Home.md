@@ -19,7 +19,7 @@ index a69da75,b8b10ea..0000000
 -     bazaar \
       classview \
       tasklist \
- -    analyzerbase \
+-     analyzerbase \
       qmljstools \
       macros \
 -     remotelinux \
@@ -30,7 +30,7 @@ index a69da75,b8b10ea..0000000
 -     clearcase \
 -     baremetal \
 -     ios \
---    beautifier \
+-     beautifier \
 -     modeleditor \
 -     qmakeandroidsupport \
 -     winrt \
