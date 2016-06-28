@@ -52,3 +52,9 @@ index fe9f3a7..a31b92f 100644
  
  win32 {
 ````
+
+Building Ruby plugin
+
+    qmake ruby.pro QTC_SOURCE=`pwd`/../qt-creator QTC_BUILD=`pwd`/../qt-creator-build 
+
+
