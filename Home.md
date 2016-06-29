@@ -1,7 +1,7 @@
 Welcome to the qtcreator-ocaml-plugin wiki!
 
 ### Planned features (unordered)
-* Errors highlight using `ocamlmerlin`
+* Errors highlight using [ocamlmerlin](https://github.com/the-lambda-church/merlin/)
 * Syntax highlight
 * Smart code completion
 * Go to the definition (**not implemented** in the RubyCreator plugin)
@@ -9,11 +9,48 @@ Welcome to the qtcreator-ocaml-plugin wiki!
 
 ### Why ocaml plugin is required?
 
+### How to study ocamlmerlin?
+
+[Main github repo](https://github.com/the-lambda-church/merlin/). [Wiki](https://github.com/the-lambda-church/merlin/wiki).
+
+At the moment merlin supports a number of editors (see wiki). Under the hood editor starts `ocamlmerlin` process and communicates with it by reading and writing messages to stdin. Two message formats are supported: LISP-like s-expressions and JSON.
+
+**How to investigate message format without looking into OCaml code?**
+
+This is a dump of communication protocol (s-expressions) between Emacs and merlin.
+````
+➜  ggole-alist git:(master) ✗ sudo strace -p `pidof ocamlmerlin` -e trace=read,write -s 256
+strace: Process 27938 attached
+read(0, "((assoc) (context auto \"/home/kakadu/asp/ggole-alist/alist.ml\") (query tell start at ((assoc) (line . 34) (col . 53))))\n", 1024) = 120
+write(1, "(\"return\" ((assoc) (cursor (assoc) (line . 32) (col . 11)) (marker . false)))\n", 78) = 78
+read(0, "((assoc) (context auto \"/home/kakadu/asp/ggole-alist/alist.ml\") (query tell source-eof \" list\n\n  let rec find : type a . a key -> t -> a value option1  =\n    fun key -> function\n      | Nil -> None\n      | Cons (k, v, rest) ->\n        match E.eq key k with"..., 1024) = 1024
+read(0, "t\n  type 'a key = 'a ty\n  type 'a value = 'a\n  let eq : type a b . a key -> b key -> (a, b) eq =\n    fun a b ->\n    match a, b with\n    | Int, Int -> Eq\n    | Float, Float -> Eq\n    | String, String -> Eq\n    | _, _ -> NEq\nend\n\nmodule X = Make (M)\n\nlet zer"..., 1024) = 337
+write(1, "(\"return\" ((assoc) (cursor (assoc) (line . 93) (col . 0)) (marker . false)))\n", 77) = 77
+read(0, "((assoc) (context auto \"/home/kakadu/asp/ggole-alist/alist.ml\") (query errors))\n", 1024) = 80
+write(1, "(\"return\" (((assoc) (type . \"type\") (start (assoc) (line . 34) (col . 40)) (end (assoc) (line . 34) (col . 55)) (valid . true) (message . \"Error: Unbound type constructor option1\"))))\n", 184) = 184
+````
+
+In last two lines you can see as merling gets message about querying erros and returns error `Error: Unbound type constructor option1`.
+
+### Studying sources of RubyCreator plugin.
+
+Under the hood [RubyCreator](https://github.com/hugopl/RubyCreator) seems to use Rubocop to get error messages in the ruby files. Communication with rubocop process is mostly done in the class `RubocopHighlighter`. In the end of `RubocopHighlighter::run` it sends some queries to rubocop and in the `RubocopHighlighter::processRubocopOutput` gets rubocop output and hightlight it in the IDE.
+
+Changing rubocop to ocamlmerlin and changing message format to the JSON should be rather straightforward task.
+
+### Building RubyCreator plugin
+
+````
+qmake ruby.pro QTC_SOURCE=`pwd`/../qt-creator QTC_BUILD=`pwd`/../qt-creator-build 
+````
+
+N.B. Environment variables may depend on your directory structure.
+
 ### Building qt-creator from source
 
-Need to compile qtcreator from sources. [Official manual](https://wiki.qt.io/Building_Qt_Creator_from_Git)
+We need to compile qtcreator from sources because QtCreator plugins require this. [Official manual](https://wiki.qt.io/Building_Qt_Creator_from_Git)
 
-How to speedup compilation by disabling some plugins.
+We can speedup compilation of QtCreator by disabling some plugins. There are some problems with QtCreator compilation when parallel threads > 1 but with `make -j1` it should compile fine. Even on Windows (I checked).
 
 ````
 diff --cc src/plugins/plugins.pro
@@ -64,8 +101,6 @@ index fe9f3a7..a31b92f 100644
  win32 {
 ````
 
-Building Ruby plugin
 
-    qmake ruby.pro QTC_SOURCE=`pwd`/../qt-creator QTC_BUILD=`pwd`/../qt-creator-build 
 
 
