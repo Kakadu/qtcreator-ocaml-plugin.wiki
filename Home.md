@@ -1,5 +1,7 @@
 Welcome to the qtcreator-ocaml-plugin wiki!
 
+There you can find some thoughts about rewriting RubyCreator plugin to use QtCreator as OCaml IDE.
+
 ### Planned features (unordered)
 * Errors highlight using [ocamlmerlin](https://github.com/the-lambda-church/merlin/)
 * Syntax highlight
