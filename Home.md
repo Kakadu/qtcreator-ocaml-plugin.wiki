@@ -9,6 +9,10 @@ Welcome to the qtcreator-ocaml-plugin wiki!
 
 ### Why ocaml plugin is required?
 
+[Very long thread](https://sympa.inria.fr/sympa/arc/caml-list/2015-08/msg00181.html) which have started as *We need richer standard library* and finished as *We actually need intellisense*.
+
+[Guy was looking for noob-friendly OCaml IDE...](https://sympa.inria.fr/sympa/arc/caml-list/2016-05/msg00040.html) Don't really anderstand aht is the result of this search...
+
 ### How to study ocamlmerlin?
 
 [Main github repo](https://github.com/the-lambda-church/merlin/). [Wiki](https://github.com/the-lambda-church/merlin/wiki).
