@@ -1,5 +1,16 @@
 Welcome to the qtcreator-ocaml-plugin wiki!
 
+### Planned features (unordered)
+* Errors highlight using `ocamlmerlin`
+* Syntax highlight
+* Smart code completion
+* Go to the definition (**not implemented** in the RubyCreator plugin)
+* Navigation to functions in the outline (**not implemented** in the RubyCreator plugin)
+
+### Why ocaml plugin is required?
+
+### Building qt-creator from source
+
 Need to compile qtcreator from sources. [Official manual](https://wiki.qt.io/Building_Qt_Creator_from_Git)
 
 How to speedup compilation by disabling some plugins.
