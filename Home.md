@@ -36,6 +36,8 @@ write(1, "(\"return\" (((assoc) (type . \"type\") (start (assoc) (line . 34) (co
 
 In last two lines you can see as merling gets message about querying erros and returns error `Error: Unbound type constructor option1`.
 
+[Source of merlin where it deals with input messages.](https://github.com/the-lambda-church/merlin/tree/master/src/frontend)
+
 ### Studying sources of RubyCreator plugin.
 
 Under the hood [RubyCreator](https://github.com/hugopl/RubyCreator) seems to use Rubocop to get error messages in the ruby files. Communication with rubocop process is mostly done in the class `RubocopHighlighter`. In the end of `RubocopHighlighter::run` it sends some queries to rubocop and in the `RubocopHighlighter::processRubocopOutput` gets rubocop output and hightlight it in the IDE.
