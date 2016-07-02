@@ -50,7 +50,7 @@ Changing rubocop to ocamlmerlin and changing message format to the JSON should b
 
     gem install --user-install rubocop
 
-** Don't forget to add ~/.gem/ruby/2.3.0/bin to PATH **
+**Don't forget to add ~/.gem/ruby/2.3.0/bin to PATH** 
 
 
 ### Building RubyCreator plugin
