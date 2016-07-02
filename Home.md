@@ -46,6 +46,13 @@ Under the hood [RubyCreator](https://github.com/hugopl/RubyCreator) seems to use
 
 Changing rubocop to ocamlmerlin and changing message format to the JSON should be rather straightforward task.
 
+### Installing rubocop
+
+    gem install --user-install rubocop
+
+** Don't forget to add ~/.gem/ruby/2.3.0/bin to PATH **
+
+
 ### Building RubyCreator plugin
 
 ````
