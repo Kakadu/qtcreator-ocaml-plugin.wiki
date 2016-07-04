@@ -65,7 +65,7 @@ N.B. Environment variables may depend on your directory structure.
 
 [Some wiki](https://wiki.qt.io/Install_Qt_5_on_Ubuntu)
 
-### Building qt-creator from source
+### Building QtCreator from source
 
 We need to compile qtcreator from sources because QtCreator plugins require this. [Official manual](https://wiki.qt.io/Building_Qt_Creator_from_Git)
 
