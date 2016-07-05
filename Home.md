@@ -17,7 +17,7 @@ There you can find some thoughts about rewriting RubyCreator plugin to use QtCre
 
 ### How to study ocamlmerlin?
 
-[Main github repo](https://github.com/the-lambda-church/merlin/). [Wiki](https://github.com/the-lambda-church/merlin/wiki).
+[Main github repo](https://github.com/the-lambda-church/merlin/). [Wiki](https://github.com/the-lambda-church/merlin/wiki). [Communication protocol](https://github.com/the-lambda-church/merlin/blob/master/doc/dev/PROTOCOL.md).
 
 At the moment merlin supports a number of editors (see wiki). Under the hood editor starts `ocamlmerlin` process and communicates with it by reading and writing messages to stdin. Two message formats are supported: LISP-like s-expressions and JSON.
 
