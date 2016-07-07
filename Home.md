@@ -54,7 +54,7 @@ Changing rubocop to ocamlmerlin and changing message format to the JSON should b
 
 
 ### Building RubyCreator plugin
-We need to specify right `QTC_SOURCE` and `QTC_BUILD` variables to build a any plugin for QtCreator. **Paths on your machine can be different!**
+We need to specify right `QTC_SOURCE` and `QTC_BUILD` variables to build a any plugin for QtCreator. **Paths on your machine can be different!** I mean it.
 
 From terminal
 ````
@@ -62,7 +62,7 @@ qmake ruby.pro QTC_SOURCE=`pwd`/../qt-creator QTC_BUILD=`pwd`/../qt-creator-buil
 ````
 
 In QtCreator: Go to Projects -> Build -> qmake -> Additional arguments and add
-`QTC_SOURCE=$(HOME)/prog/qt/qt-creator QTC_BUILD=$(HOME)/prog/qt/qt-creator-build`
+`QTC_SOURCE=/home/username/prog/qt-creator QTC_BUILD=/home/username//qt/qt-creator-build`
 
 
 N.B. Environment variables may depend on your directory structure.
