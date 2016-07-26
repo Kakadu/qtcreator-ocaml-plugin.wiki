@@ -4,6 +4,9 @@ There you can find some thoughts about rewriting RubyCreator plugin to use QtCre
 
 RubyCreator is a QtCreator plugin for Ruby language which uses Rubocop as a backend for analyzing Rube source code. The minimal goal is to replace Rubocop by OCamlMerlin and fix RubyCreator to get a new plugin (CamlCreator, for example) which turns QtCreator to IDE for OCaml language. OCamlCreator should use OCamlMerlin as a backend for analyzing OCaml code.
 
+### Tesaurus
+TODO
+
 ### Planned features
 1. For the first prototype
   * Syntax highlight (should be already implemented)
