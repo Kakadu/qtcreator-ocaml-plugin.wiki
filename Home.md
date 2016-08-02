@@ -16,6 +16,8 @@ TODO
   * Showing type of a value under cursor (can be done as floating window or in another manner).
   * Smart code completion (not only _words in current file_, something more intelligent.
   * Navigation to functions in the outline (**not implemented** in the RubyCreator plugin)
+3. Interesting tasks
+  * I can't find slides where I seen it but there is a work as Ms Visual Studio IntelliSense extensions where guys present another way for Ctrl-Space interaction: you specify arguments used by function, IDE investigates its types and finds in the environment suitable functions which could be applied on this arguments.
 
 ### Why ocaml plugin is required?
 
