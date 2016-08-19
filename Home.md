@@ -17,6 +17,7 @@ TODO
   * Smart code completion (not only _words in current file_, something more intelligent.
   * Navigation to functions in the outline (**not implemented** in the RubyCreator plugin)
 3. Interesting tasks
+  * Context based indentation.
   * I can't find slides where I seen it but there is a work as Ms Visual Studio IntelliSense extensions where guys present another way for Ctrl-Space interaction: you specify arguments used by function, IDE investigates its types and finds in the environment suitable functions which could be applied on this arguments.
 
 ### Why ocaml plugin is required?
@@ -35,7 +36,7 @@ At the moment merlin supports a number of editors (see wiki). Under the hood edi
 
 This is a dump of communication protocol (s-expressions) between Emacs and merlin.
 ````
-➜  ggole-alist git:(master) ✗ sudo strace -p `pidof ocamlmerlin` -e trace=read,write -s 256
+➜  ~ sudo strace -p `pidof ocamlmerlin` -e trace=read,write -s 256
 strace: Process 27938 attached
 read(0, "((assoc) (context auto \"/home/kakadu/asp/ggole-alist/alist.ml\") (query tell start at ((assoc) (line . 34) (col . 53))))\n", 1024) = 120
 write(1, "(\"return\" ((assoc) (cursor (assoc) (line . 32) (col . 11)) (marker . false)))\n", 78) = 78
